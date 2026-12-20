@@ -6,6 +6,7 @@ import {
   ArrowDown,
   ArrowUpRight,
   Award,
+  BookOpen,
   CalendarCheck,
   Check,
   Clock,
@@ -14,6 +15,7 @@ import {
   MapPin,
   Navigation,
   Phone,
+  ShoppingBag,
   Sparkles,
   TrainFront,
   Users,
@@ -54,7 +56,7 @@ function getSaoPauloOpenStatus(locale: Locale): {
         isOpen,
         label: isOpen
           ? `Open now · until ${isSunday ? "5:00 PM" : "12:00 AM"}`
-          : "Opens daily at 12:00 PM (BRT)",
+          : "Opens daily at 12:00 PM · Hostess list from 11:00 AM",
       };
     }
     if (locale === "es") {
@@ -62,14 +64,14 @@ function getSaoPauloOpenStatus(locale: Locale): {
         isOpen,
         label: isOpen
           ? `Abierto ahora · hasta las ${isSunday ? "17h" : "00h"}`
-          : "Abre todos los días a las 12h",
+          : "Abre a las 12h · Lista presencial desde las 11h",
       };
     }
     return {
       isOpen,
       label: isOpen
         ? `Aberto agora · até ${isSunday ? "17h" : "00h"}`
-        : "Abre hoje às 12h · Lista presencial às 11h",
+        : "Abre hoje às 12h · Nome com a hostess a partir das 11h",
     };
   } catch {
     return {
@@ -99,53 +101,50 @@ export function CasaDoPorcoExperience() {
       <Navbar locale={locale} onLocaleChange={setLocale} dict={dict.nav} />
 
       {/* =================================================================== */}
-      {/* 1. CINEMATIC EDITORIAL HERO                                         */}
+      {/* 1. CINEMATIC HERO WITH REAL OFFICIAL DINING ROOM & BAR PHOTO        */}
       {/* =================================================================== */}
       <section className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden">
         <div className="absolute inset-0">
           <Image
-            src="/images/hero-porco-san-ze.jpg"
-            alt="Porco San Zé — A Casa do Porco Bar, São Paulo"
+            src="/images/official/real-w50-01.jpg"
+            alt="Salão e Balcão Oficial — A Casa do Porco Bar, Rua Araújo 124, São Paulo"
             fill
             priority
             sizes="100vw"
             className="animate-hero-zoom object-cover object-center"
           />
-          {/* Calibrated editorial chiaroscuro gradient */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0E0C0B]/92 via-[#0E0C0B]/62 to-[#0E0C0B]/35" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0E0C0B] via-transparent to-[#0E0C0B]/60" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0E0C0B]/94 via-[#0E0C0B]/74 to-[#0E0C0B]/42" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0E0C0B] via-transparent to-[#0E0C0B]/65" />
         </div>
 
-        {/* Spacer for fixed navbar */}
         <div className="h-24 sm:h-28" />
 
-        {/* Centerpiece Typography */}
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-12 sm:px-8 lg:px-12">
           <div className="max-w-3xl">
-            <div className="animate-fade-up inline-flex items-center gap-2.5 rounded-full border border-[#C5A059]/35 bg-[#0E0C0B]/65 px-4 py-1.5 backdrop-blur-md">
+            <div className="animate-fade-up inline-flex items-center gap-2.5 rounded-full border border-[#C5A059]/35 bg-[#0E0C0B]/70 px-4 py-1.5 backdrop-blur-md">
               <span className="h-1.5 w-1.5 rounded-full bg-[#C5A059]" />
-              <span className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#DFBE7F] sm:text-[11px]">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#DFBE7F] sm:text-[11px]">
                 {dict.hero.eyebrow}
               </span>
             </div>
 
-            <h1 className="animate-fade-up-delay-1 mt-7 font-editorial text-6xl font-light leading-[0.95] tracking-[-0.015em] text-[#F4EFE6] sm:text-7xl lg:text-[6.2rem]">
+            <h1 className="animate-fade-up-delay-1 mt-7 font-editorial text-5xl font-light leading-[0.96] tracking-[-0.015em] text-[#F4EFE6] sm:text-7xl lg:text-[5.8rem]">
               <span className="block">{dict.hero.headlineLine1}</span>
               <span className="block italic text-[#DFBE7F]">
                 {dict.hero.headlineLine2}
               </span>
             </h1>
 
-            <p className="animate-fade-up-delay-2 mt-7 max-w-xl text-base font-light leading-relaxed text-[#F4EFE6]/82 sm:text-lg">
+            <p className="animate-fade-up-delay-2 mt-7 max-w-xl text-base font-light leading-relaxed text-[#F4EFE6]/85 sm:text-lg">
               {dict.hero.subtitle}
             </p>
 
-            <div className="animate-fade-up-delay-3 mt-10 flex flex-wrap items-center gap-4">
+            <div className="animate-fade-up-delay-3 mt-10 flex flex-wrap items-center gap-3.5">
               <a
                 href={RESTAURANT_LINKS.tagmeReservation}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-[#C5A059] px-7 py-4 text-xs font-semibold uppercase tracking-[0.22em] text-[#0E0C0B] shadow-[0_12px_40px_rgba(197,160,89,0.28)] transition-all duration-300 hover:bg-[#DFBE7F] hover:scale-[1.01] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4EFE6]"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-[#C5A059] px-7 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#0E0C0B] shadow-[0_12px_40px_rgba(197,160,89,0.28)] transition-all duration-300 hover:bg-[#DFBE7F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4EFE6]"
               >
                 <span>{dict.hero.ctaReserve}</span>
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -153,19 +152,29 @@ export function CasaDoPorcoExperience() {
 
               <a
                 href="#cardapio"
-                className="inline-flex items-center gap-2.5 rounded-full border border-[#F4EFE6]/30 bg-[#0E0C0B]/45 px-7 py-4 text-xs font-medium uppercase tracking-[0.22em] text-[#F4EFE6] backdrop-blur-sm transition-all duration-300 hover:border-[#C5A059] hover:text-[#DFBE7F]"
+                className="inline-flex items-center gap-2.5 rounded-full border border-[#F4EFE6]/32 bg-[#0E0C0B]/55 px-6 py-4 text-xs font-medium uppercase tracking-[0.2em] text-[#F4EFE6] backdrop-blur-sm transition-all duration-300 hover:border-[#C5A059] hover:text-[#DFBE7F]"
               >
                 <span>{dict.hero.ctaMenu}</span>
                 <ArrowDown className="h-3.5 w-3.5" />
+              </a>
+
+              <a
+                href={RESTAURANT_LINKS.ifoodDelivery}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#C5A059]/40 bg-[#0E0C0B]/55 px-5 py-4 text-xs font-medium uppercase tracking-[0.18em] text-[#DFBE7F] backdrop-blur-sm transition-all duration-300 hover:border-[#DFBE7F] hover:bg-[#C5A059]/15"
+              >
+                <ShoppingBag className="h-3.5 w-3.5" />
+                <span>{dict.hero.ctaDelivery}</span>
               </a>
             </div>
           </div>
         </div>
 
         {/* Bottom Architectural Info Strip */}
-        <div className="relative z-10 border-t border-[#F4EFE6]/12 bg-[#0E0C0B]/70 backdrop-blur-md">
+        <div className="relative z-10 border-t border-[#F4EFE6]/12 bg-[#0E0C0B]/78 backdrop-blur-md">
           <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#F4EFE6]/78">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#F4EFE6]/80">
               <span className="inline-flex items-center gap-2">
                 <MapPin className="h-3.5 w-3.5 text-[#C5A059]" />
                 <span>{dict.hero.locationLabel}</span>
@@ -233,7 +242,7 @@ export function CasaDoPorcoExperience() {
       </section>
 
       {/* =================================================================== */}
-      {/* 3. PHILOSOPHY & ORIGIN (WARM PARCHMENT EDITORIAL CONTRAST)          */}
+      {/* 3. OFFICIAL MANIFESTO & CHEF JEFFERSON RUEDA (REAL PHOTO)           */}
       {/* =================================================================== */}
       <section
         id="historia"
@@ -241,46 +250,55 @@ export function CasaDoPorcoExperience() {
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
-            {/* Editorial Still-Life Image */}
+            {/* Real Official Portrait of Chef Jefferson Rueda */}
             <Reveal className="lg:col-span-5">
               <div className="relative">
-                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl shadow-[0_24px_60px_rgba(26,21,18,0.18)]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl shadow-[0_24px_60px_rgba(26,21,18,0.18)] sm:aspect-[5/4]">
                   <Image
-                    src="/images/sitio-rueda-terroir.jpg"
-                    alt="Ingredientes caipiras do Sítio Rueda — A Casa do Porco Bar"
+                    src="/images/official/real-w50-02.jpg"
+                    alt="Chef Jefferson Rueda — A Casa do Porco Bar, São Paulo"
                     fill
                     sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover"
+                    className="object-cover object-top"
                   />
                 </div>
 
-                {/* Floating Provenance Caption Card */}
-                <div className="mt-4 rounded-xl border border-[#1A1512]/10 bg-[#EAE2D4]/90 p-5 backdrop-blur-sm sm:absolute sm:-bottom-7 sm:-right-7 sm:mt-0 sm:max-w-[270px] sm:shadow-xl">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#B84A27]">
-                    Sítio Rueda · SP
+                <div className="mt-4 rounded-xl border border-[#1A1512]/10 bg-[#EAE2D4]/95 p-5 shadow-lg sm:mt-5">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#B84A27]">
+                      {dict.story.chefCardTag}
+                    </p>
+                    <a
+                      href={RESTAURANT_LINKS.chefInstagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[11px] font-medium text-[#8B6B2E] hover:underline"
+                    >
+                      @jeffim_rueda
+                    </a>
+                  </div>
+                  <p className="mt-1 font-editorial text-2xl font-medium text-[#1A1512]">
+                    {dict.story.chefCardTitle}
                   </p>
-                  <p className="mt-1.5 font-editorial text-xl font-medium leading-snug text-[#1A1512]">
-                    São José do Rio Pardo → República
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#5C5046]">
-                    {dict.story.provenanceCaption}
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#5C5046]">
+                    {dict.story.chefCardCaption}
                   </p>
                 </div>
               </div>
             </Reveal>
 
-            {/* Editorial Narrative */}
+            {/* Official Manifesto & Narrative */}
             <Reveal delayMs={120} className="lg:col-span-7">
               <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[#B84A27]">
                 {dict.story.eyebrow}
               </p>
 
-              <h2 className="mt-4 font-editorial text-4xl font-normal leading-[1.08] text-[#1A1512] sm:text-5xl lg:text-[3.35rem]">
+              <h2 className="mt-4 font-editorial text-4xl font-normal leading-[1.08] text-[#1A1512] sm:text-5xl lg:text-[3.3rem]">
                 {dict.story.title}
               </h2>
 
-              <p className="mt-6 font-editorial text-2xl font-normal leading-snug text-[#3A2F27]">
-                {dict.story.lead}
+              <p className="mt-6 font-editorial text-2xl font-normal italic leading-snug text-[#2E241E]">
+                {dict.story.manifesto}
               </p>
 
               <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-[#5C5046]">
@@ -300,7 +318,7 @@ export function CasaDoPorcoExperience() {
             </Reveal>
           </div>
 
-          {/* 3 Editorial Pillars */}
+          {/* 3 Official Pillars */}
           <div className="mt-24 pt-12">
             <div className="hairline-dark mb-12" />
             <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
@@ -325,17 +343,17 @@ export function CasaDoPorcoExperience() {
       </section>
 
       {/* =================================================================== */}
-      {/* 4. INTERACTIVE MENU SHOWCASE                                        */}
+      {/* 4. OFFICIAL LIVE MENU SHOWCASE WITH REAL PRICES                     */}
       {/* =================================================================== */}
       <MenuShowcase menu={dict.menuSection} />
 
       {/* =================================================================== */}
-      {/* 5. ATMOSPHERE & EDITORIAL GALLERY WITH LIGHTBOX                     */}
+      {/* 5. REAL PHOTOGRAPHY GALLERY WITH LIGHTBOX                           */}
       {/* =================================================================== */}
       <GalleryLightbox atmosphere={dict.atmosphere} />
 
       {/* =================================================================== */}
-      {/* 6. VISIT, RESERVATIONS & WALK-IN GUIDE (PARCHMENT)                  */}
+      {/* 6. VISIT, OFFICIAL WALK-IN RULES, TAGME & IFOOD DELIVERY            */}
       {/* =================================================================== */}
       <section
         id="visite"
@@ -356,9 +374,8 @@ export function CasaDoPorcoExperience() {
             </div>
           </Reveal>
 
-          {/* Two Pathways: Advance Booking vs Walk-In */}
+          {/* 2 Primary Pathways: Tagme Booking vs Official Walk-In */}
           <div className="mt-12 grid grid-cols-1 gap-7 lg:grid-cols-2">
-            {/* Dark Luxury Card: Online Tagme Booking */}
             <Reveal>
               <div className="flex h-full flex-col justify-between rounded-2xl border border-[#C5A059]/30 bg-[#0E0C0B] p-8 text-[#F4EFE6] shadow-[0_24px_55px_rgba(26,21,18,0.16)] sm:p-10">
                 <div>
@@ -400,7 +417,6 @@ export function CasaDoPorcoExperience() {
               </div>
             </Reveal>
 
-            {/* Warm Architectural Card: Walk-In & Golden Tip */}
             <Reveal delayMs={100}>
               <div className="flex h-full flex-col justify-between rounded-2xl border border-[#1A1512]/12 bg-[#EAE2D4]/75 p-8 sm:p-10">
                 <div>
@@ -417,7 +433,6 @@ export function CasaDoPorcoExperience() {
                     {dict.visit.walkInCard.description}
                   </p>
 
-                  {/* Insider Tip Box */}
                   <div className="mt-6 rounded-xl border border-[#B84A27]/22 bg-[#F4EFE6] p-5">
                     <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B84A27]">
                       <Sparkles className="h-3.5 w-3.5" />
@@ -444,10 +459,38 @@ export function CasaDoPorcoExperience() {
             </Reveal>
           </div>
 
+          {/* Official iFood Delivery Banner */}
+          <Reveal delayMs={120}>
+            <div className="mt-7 flex flex-col justify-between gap-6 rounded-2xl border border-[#B84A27]/25 bg-[#171311] p-7 text-[#F4EFE6] sm:flex-row sm:items-center sm:p-8">
+              <div className="max-w-2xl">
+                <div className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.26em] text-[#DFBE7F]">
+                  <ShoppingBag className="h-3.5 w-3.5 text-[#C5A059]" />
+                  <span>{dict.visit.deliveryCard.badge}</span>
+                </div>
+                <h3 className="mt-2 font-editorial text-2xl font-normal text-[#F4EFE6] sm:text-3xl">
+                  {dict.visit.deliveryCard.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#F4EFE6]/72">
+                  {dict.visit.deliveryCard.description}
+                </p>
+              </div>
+
+              <a
+                href={RESTAURANT_LINKS.ifoodDelivery}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#B84A27] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#F4EFE6] transition-all hover:bg-[#CF5933]"
+              >
+                <ShoppingBag className="h-4 w-4" />
+                <span>{dict.visit.deliveryCard.cta}</span>
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </div>
+          </Reveal>
+
           {/* Hours + Address + Embedded Map */}
-          <div className="mt-12 grid grid-cols-1 gap-7 lg:grid-cols-12">
+          <div className="mt-10 grid grid-cols-1 gap-7 lg:grid-cols-12">
             <Reveal className="lg:col-span-5 flex flex-col gap-7">
-              {/* Opening Hours */}
               <div className="rounded-2xl border border-[#1A1512]/10 bg-[#FAF7F2] p-7">
                 <div className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8B6B2E]">
                   <Clock className="h-4 w-4" />
@@ -471,7 +514,6 @@ export function CasaDoPorcoExperience() {
                 </dl>
               </div>
 
-              {/* Address + Metro + Events */}
               <div className="rounded-2xl border border-[#1A1512]/10 bg-[#FAF7F2] p-7">
                 <div className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8B6B2E]">
                   <MapPin className="h-4 w-4" />
@@ -519,7 +561,6 @@ export function CasaDoPorcoExperience() {
               </div>
             </Reveal>
 
-            {/* Interactive Map + Events Banner */}
             <Reveal delayMs={100} className="lg:col-span-7 flex flex-col gap-7">
               <div className="relative min-h-[320px] flex-1 overflow-hidden rounded-2xl border border-[#1A1512]/12 bg-[#1A1512]">
                 <iframe
@@ -543,7 +584,7 @@ export function CasaDoPorcoExperience() {
 
                 <a
                   href={`mailto:${RESTAURANT_LINKS.eventsEmail}`}
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-[#1A1512] px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1A1512] transition-colors hover:bg-[#1A1512] hover:text-[#F4EFE6]"
+                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-[#1A1512] px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1A1512] transition-colors hover:bg-[#1A1512] hover:text-[#F4EFE6]"
                 >
                   <Mail className="h-3.5 w-3.5" />
                   <span>{dict.visit.eventsCta}</span>
@@ -605,7 +646,7 @@ export function CasaDoPorcoExperience() {
       </section>
 
       {/* =================================================================== */}
-      {/* 8. EDITORIAL FOOTER                                                 */}
+      {/* 8. EDITORIAL FOOTER WITH ALL 4 OFFICIAL LINKS                       */}
       {/* =================================================================== */}
       <footer className="bg-[#0A0807] pb-24 pt-16 text-[#F4EFE6] border-t border-[#C5A059]/15 lg:pb-12">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
@@ -631,7 +672,7 @@ export function CasaDoPorcoExperience() {
                 {dict.footer.colVisit}
               </p>
               <div className="mt-4 space-y-1.5 text-sm text-[#F4EFE6]/72">
-                <p>Rua Araújo, 124 — República</p>
+                <p>R. Araújo, 124 — República</p>
                 <p>São Paulo, SP · 01220-020</p>
                 <p className="pt-2 text-xs text-[#F4EFE6]/55">
                   {dict.hero.hoursLabel}
@@ -665,15 +706,6 @@ export function CasaDoPorcoExperience() {
               </p>
               <div className="mt-4 flex flex-col gap-2.5 text-sm text-[#F4EFE6]/72">
                 <a
-                  href={RESTAURANT_LINKS.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 transition-colors hover:text-[#DFBE7F]"
-                >
-                  <Instagram className="h-4 w-4 text-[#C5A059]" />
-                  <span>@acasadoporcobar</span>
-                </a>
-                <a
                   href={RESTAURANT_LINKS.tagmeReservation}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -682,6 +714,33 @@ export function CasaDoPorcoExperience() {
                   <CalendarCheck className="h-4 w-4 text-[#C5A059]" />
                   <span>Tagme</span>
                 </a>
+                <a
+                  href={RESTAURANT_LINKS.qrMenuHub}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-[#DFBE7F]"
+                >
+                  <BookOpen className="h-4 w-4 text-[#C5A059]" />
+                  <span>QR Menu</span>
+                </a>
+                <a
+                  href={RESTAURANT_LINKS.ifoodDelivery}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-[#DFBE7F]"
+                >
+                  <ShoppingBag className="h-4 w-4 text-[#C5A059]" />
+                  <span>iFood</span>
+                </a>
+                <a
+                  href={RESTAURANT_LINKS.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-[#DFBE7F]"
+                >
+                  <Instagram className="h-4 w-4 text-[#C5A059]" />
+                  <span>@acasadoporcobar</span>
+                </a>
               </div>
             </div>
           </div>
@@ -689,7 +748,9 @@ export function CasaDoPorcoExperience() {
           <div className="hairline-brass my-10 opacity-40" />
 
           <div className="flex flex-col justify-between gap-3 text-xs text-[#F4EFE6]/45 sm:flex-row sm:items-center">
-            <p>© {new Date().getFullYear()} {dict.footer.rights}</p>
+            <p>
+              © {new Date().getFullYear()} {dict.footer.rights}
+            </p>
             <p>{dict.footer.craftNote}</p>
           </div>
         </div>
@@ -699,21 +760,27 @@ export function CasaDoPorcoExperience() {
       {/* 9. STICKY MOBILE CONVERSION BAR                                     */}
       {/* =================================================================== */}
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#C5A059]/25 bg-[#0E0C0B]/95 px-4 py-3 backdrop-blur-md lg:hidden">
-        <div className="mx-auto flex max-w-md items-center gap-3">
+        <div className="mx-auto flex max-w-md items-center gap-2.5">
           <a
             href={RESTAURANT_LINKS.tagmeReservation}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#C5A059] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0E0C0B]"
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#C5A059] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0E0C0B]"
           >
             <span>{dict.mobileBar.reserve}</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
           <a
+            href="#cardapio"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#C5A059]/35 px-4 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-[#DFBE7F]"
+          >
+            <span>{dict.mobileBar.menu}</span>
+          </a>
+          <a
             href={RESTAURANT_LINKS.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#F4EFE6]/25 px-4 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-[#F4EFE6]"
+            className="inline-flex items-center justify-center gap-1 rounded-full border border-[#F4EFE6]/25 px-3.5 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-[#F4EFE6]"
           >
             <MapPin className="h-3.5 w-3.5 text-[#C5A059]" />
             <span>{dict.mobileBar.directions}</span>

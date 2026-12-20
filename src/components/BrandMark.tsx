@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 
 interface BrandMarkProps {
   compact?: boolean;
@@ -10,42 +11,27 @@ export function BrandMark({ compact = false, tone = "light" }: BrandMarkProps) {
   const subColor = tone === "light" ? "text-[#C5A059]" : "text-[#8B6B2E]";
 
   return (
-    <div className="flex items-center gap-3 select-none">
-      <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C5A059]/60 bg-[#0E0C0B]/70 shadow-[0_0_24px_rgba(197,160,89,0.12)]">
-        <svg
-          viewBox="0 0 40 40"
-          fill="none"
-          aria-hidden="true"
-          className="h-7 w-7 text-[#C5A059]"
-        >
-          <circle
-            cx="20"
-            cy="20"
-            r="17.5"
-            stroke="currentColor"
-            strokeWidth="0.75"
-            strokeDasharray="2 2.5"
-            opacity="0.65"
-          />
-          <text
-            x="20"
-            y="24.5"
-            textAnchor="middle"
-            fill="currentColor"
-            fontFamily="Georgia, serif"
-            fontSize="13.5"
-            letterSpacing="1.2"
-            fontWeight="500"
-          >
-            CP
-          </text>
-        </svg>
+    <div className="flex items-center gap-3.5 select-none">
+      <div
+        className={`relative shrink-0 overflow-hidden ${
+          compact ? "h-10 w-14 sm:h-11 sm:w-16" : "h-14 w-20"
+        }`}
+      >
+        <Image
+          src="/images/official/logo-oficial.png"
+          alt="Logo Oficial A Casa do Porco Bar"
+          fill
+          sizes="96px"
+          className={`object-contain ${
+            tone === "light" ? "invert brightness-110" : ""
+          }`}
+        />
       </div>
 
       <div className="flex flex-col leading-none">
         <span
-          className={`font-editorial tracking-[0.14em] uppercase ${textColor} ${
-            compact ? "text-base sm:text-lg" : "text-lg sm:text-xl"
+          className={`font-editorial tracking-[0.12em] uppercase ${textColor} ${
+            compact ? "text-base sm:text-lg" : "text-xl sm:text-2xl"
           } font-medium`}
         >
           A Casa do Porco
@@ -53,7 +39,7 @@ export function BrandMark({ compact = false, tone = "light" }: BrandMarkProps) {
         <span
           className={`mt-1 text-[9.5px] font-medium tracking-[0.34em] uppercase ${subColor}`}
         >
-          Bar · São Paulo
+          Bar · República · SP
         </span>
       </div>
     </div>

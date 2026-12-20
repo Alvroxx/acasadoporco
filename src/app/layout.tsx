@@ -24,33 +24,36 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "A Casa do Porco Bar | Alta Gastronomia Caipira no Centro de São Paulo",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://acasadoporco.com.br"
+  ),
+  title: "A Casa do Porco Bar | Cozinha Caipira no Centro de São Paulo",
   description:
-    "Da Roça para o Centro. Entre os melhores restaurantes do mundo pelo The World's 50 Best Restaurants. Menu degustação, Porco San Zé e coquetelaria autoral na Rua Araújo, 124 — República, São Paulo.",
+    "Um santuário suíno na Rua Araújo, 124 — República, São Paulo. Menu Degustação Porco D.O.C., Porco San Zé, PF Executivo, Delivery iFood e reservas oficiais via Tagme.",
   keywords: [
     "A Casa do Porco",
     "A Casa do Porco Bar",
     "Jefferson Rueda",
     "Janaína Torres",
-    "World's 50 Best Restaurants",
+    "Porco D.O.C.",
     "Porco San Zé",
-    "Restaurante São Paulo Centro",
+    "World's 50 Best Restaurants",
+    "Restaurante República São Paulo",
     "Menu Degustação São Paulo",
-    "Alta Gastronomia Brasileira",
   ],
   openGraph: {
     title: "A Casa do Porco Bar — São Paulo",
     description:
-      "Da Roça para o Centro. Alta gastronomia brasileira democrática e autoral na Rua Araújo, 124 — República, São Paulo.",
+      "Cozinha caipira e aproveitamento integral do porco na Rua Araújo, 124 — República, São Paulo.",
     type: "website",
     locale: "pt_BR",
     siteName: "A Casa do Porco Bar",
     images: [
       {
-        url: "/images/hero-porco-san-ze.jpg",
-        width: 1600,
-        height: 900,
-        alt: "Porco San Zé — A Casa do Porco Bar, São Paulo",
+        url: "/images/official/real-w50-01.jpg",
+        width: 920,
+        height: 600,
+        alt: "Salão e Balcão Oficial — A Casa do Porco Bar, São Paulo",
       },
     ],
   },
@@ -58,8 +61,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "A Casa do Porco Bar — São Paulo",
     description:
-      "Da Roça para o Centro. Entre os melhores restaurantes do mundo, na Rua Araújo, 124 — República, São Paulo.",
-    images: ["/images/hero-porco-san-ze.jpg"],
+      "Cozinha caipira e aproveitamento integral do porco na Rua Araújo, 124 — República, São Paulo.",
+    images: ["/images/official/real-w50-01.jpg"],
   },
 };
 
@@ -68,11 +71,11 @@ const restaurantJsonLd = {
   "@type": "Restaurant",
   name: "A Casa do Porco Bar",
   description:
-    "Restaurante de alta gastronomia brasileira contemporânea focado na carne suína caipira e na culinária da roça no centro de São Paulo.",
+    "Um santuário suíno no centro de São Paulo. Cozinha caipira, Menu Degustação Porco D.O.C., Porco San Zé e charcutaria artesanal Porco Real.",
   url: "https://acasadoporco.com.br",
   telephone: "+55-11-3258-2578",
   email: "eventos@acasadoporco.com.br",
-  servesCuisine: ["Brazilian", "Contemporary Brazilian", "Fine Dining"],
+  servesCuisine: ["Brazilian", "Caipira", "Contemporary Brazilian"],
   priceRange: "$$$",
   address: {
     "@type": "PostalAddress",
@@ -103,7 +106,9 @@ const restaurantJsonLd = {
       closes: "17:00",
     },
   ],
-  acceptsReservations: "https://tagme.com.br/smartlink/616efc96ffe80e0011e599d8",
+  acceptsReservations:
+    "https://reservation-widget.tagme.com.br/smartlink/616efc96ffe80e0011e599d8",
+  hasMenu: "https://www.qrmenu.net.br/casadoporco/",
   sameAs: ["https://www.instagram.com/acasadoporcobar/"],
 };
 

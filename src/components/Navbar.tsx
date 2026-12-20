@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, ShoppingBag, X } from "lucide-react";
 import {
   RESTAURANT_LINKS,
   type Locale,
@@ -52,8 +52,8 @@ export function Navbar({ locale, onLocaleChange, dict }: NavbarProps) {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
           scrolled
-            ? "bg-[#0E0C0B]/90 backdrop-blur-md border-b border-[#C5A059]/18 py-3.5 shadow-[0_12px_40px_rgba(0,0,0,0.45)]"
-            : "bg-gradient-to-b from-[#0E0C0B]/85 via-[#0E0C0B]/40 to-transparent py-5"
+            ? "bg-[#0E0C0B]/92 backdrop-blur-md border-b border-[#C5A059]/18 py-3 shadow-[0_12px_40px_rgba(0,0,0,0.45)]"
+            : "bg-gradient-to-b from-[#0E0C0B]/90 via-[#0E0C0B]/45 to-transparent py-4"
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
@@ -67,24 +67,33 @@ export function Navbar({ locale, onLocaleChange, dict }: NavbarProps) {
 
           <nav
             aria-label="Navegação principal"
-            className="hidden items-center gap-8 lg:flex"
+            className="hidden items-center gap-7 xl:flex"
           >
             {links.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#F4EFE6]/82 transition-colors duration-200 hover:text-[#DFBE7F] focus-visible:outline-none focus-visible:text-[#DFBE7F]"
+                className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#F4EFE6]/82 transition-colors duration-200 hover:text-[#DFBE7F] focus-visible:outline-none focus-visible:text-[#DFBE7F]"
               >
                 {item.label}
               </a>
             ))}
+            <a
+              href={RESTAURANT_LINKS.ifoodDelivery}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#DFBE7F] transition-colors hover:text-[#F4EFE6]"
+            >
+              <ShoppingBag className="h-3.5 w-3.5" />
+              <span>{dict.delivery}</span>
+            </a>
           </nav>
 
-          <div className="hidden items-center gap-5 lg:flex">
+          <div className="hidden items-center gap-4 lg:flex">
             <div
               role="group"
               aria-label="Selecionar idioma"
-              className="flex items-center rounded-full border border-[#F4EFE6]/15 bg-[#0E0C0B]/50 p-0.5"
+              className="flex items-center rounded-full border border-[#F4EFE6]/15 bg-[#0E0C0B]/55 p-0.5"
             >
               {LOCALES.map((item) => {
                 const active = locale === item.code;
@@ -165,13 +174,13 @@ export function Navbar({ locale, onLocaleChange, dict }: NavbarProps) {
             </button>
           </div>
 
-          <nav className="my-auto flex flex-col gap-6 py-8">
+          <nav className="my-auto flex flex-col gap-5 py-6">
             {links.map((item, idx) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="group flex items-baseline gap-4 border-b border-[#F4EFE6]/10 pb-4"
+                className="group flex items-baseline gap-4 border-b border-[#F4EFE6]/10 pb-3.5"
               >
                 <span className="text-xs tracking-[0.2em] text-[#C5A059]">
                   0{idx + 1}
@@ -183,7 +192,7 @@ export function Navbar({ locale, onLocaleChange, dict }: NavbarProps) {
             ))}
           </nav>
 
-          <div className="space-y-4 border-t border-[#F4EFE6]/10 pt-5">
+          <div className="space-y-3 border-t border-[#F4EFE6]/10 pt-5">
             <a
               href={RESTAURANT_LINKS.tagmeReservation}
               target="_blank"
@@ -193,8 +202,17 @@ export function Navbar({ locale, onLocaleChange, dict }: NavbarProps) {
               <span>{dict.reserve}</span>
               <ArrowUpRight className="h-4 w-4" />
             </a>
-            <p className="text-center text-xs tracking-[0.14em] text-[#F4EFE6]/55">
-              Rua Araújo, 124 · República · São Paulo · (11) 3258-2578
+            <a
+              href={RESTAURANT_LINKS.ifoodDelivery}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-full items-center justify-center gap-2 rounded-full border border-[#C5A059]/40 px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#DFBE7F]"
+            >
+              <ShoppingBag className="h-4 w-4" />
+              <span>{dict.delivery} · iFood</span>
+            </a>
+            <p className="text-center text-xs tracking-[0.12em] text-[#F4EFE6]/55">
+              R. Araújo, 124 · República · São Paulo · (11) 3258-2578
             </p>
           </div>
         </div>
