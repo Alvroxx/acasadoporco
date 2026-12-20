@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apresentação Executiva — Novo Site Oficial A Casa do Porco Bar</title>
+  <meta name="description" content="Vídeo executivo de apresentação e acesso interativo à proposta do novo site oficial d'A Casa do Porco Bar." />
+  <meta property="og:title" content="Apresentação — Novo Site Oficial A Casa do Porco Bar" />
+  <meta property="og:description" content="Assista ao comparativo Antes vs. Depois e navegue na nova experiência digital d'A Casa do Porco Bar (PT / EN / ES)." />
+  <meta property="og:image" content="https://alvroxx.github.io/acasadoporco/images/official/real-w50-01.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #0e0c0b;
+      --surface: #171311;
+      --parchment: #f4efe6;
+      --brass: #c5a059;
+      --brass-bright: #dfbe7f;
+      --ember: #b84a27;
+      --muted: rgba(244, 239, 230, 0.74);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, #241913 0%, var(--bg) 56%);
+      color: var(--parchment);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      padding: 28px 20px 64px;
+    }
+
+    .container { max-width: 1020px; margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.22);
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { height: 52px; width: auto; filter: invert(1) brightness(1.12); }
+
+    .brand-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 24px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .brand-sub {
+      margin-top: 5px;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--brass);
+      font-weight: 600;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(197, 160, 89, 0.42);
+      background: rgba(197, 160, 89, 0.08);
+      color: var(--brass-bright);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brass); }
+
+    .hero {
+      text-align: center;
+      margin: 34px auto 26px;
+      max-width: 760px;
+    }
+
+    .hero h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(34px, 5vw, 56px);
+      font-weight: 400;
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 em { color: var(--brass-bright); font-style: italic; }
+    .hero p { font-size: 15px; color: var(--muted); }
+
+    .video-frame {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(197, 160, 89, 0.38);
+      background: #070605;
+      box-shadow: 0 32px 92px rgba(0, 0, 0, 0.75), 0 0 60px rgba(197, 160, 89, 0.12);
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #070605;
+    }
+
+    .actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 15px 26px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary { background: var(--brass); color: #0e0c0b; }
+    .btn-primary:hover { background: var(--brass-bright); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: rgba(23, 19, 17, 0.9);
+      color: var(--parchment);
+      border-color: rgba(197, 160, 89, 0.4);
+    }
+    .btn-outline:hover { border-color: var(--brass-bright); color: var(--brass-bright); transform: translateY(-1px); }
+
+    .highlights {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: rgba(23, 19, 17, 0.78);
+      border: 1px solid rgba(244, 239, 230, 0.1);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .card-kicker {
+      font-size: 10px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--brass);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 24px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .card p { font-size: 13px; color: var(--muted); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #10b981;
+      color: #052e16;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      margin-top: 44px;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(244, 239, 230, 0.45);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <img src="./images/official/logo-oficial.png" alt="Logo Oficial A Casa do Porco Bar" />
+        <div>
+          <div class="brand-title">A Casa do Porco</div>
+          <div class="brand-sub">Apresentação Executiva · Novo Site 2026</div>
+        </div>
+      </div>
+      <div class="badge">
+        <span class="dot"></span>
+        <span>Padrão The World's 50 Best</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Uma nova presença digital à altura d'<em>A Casa do Porco Bar</em></h1>
+      <p>
+        Assista ao vídeo executivo abaixo (com comparativo Antes vs. Depois, Desktop e Mobile) e clique para explorar o site interativo ao vivo.
+      </p>
+    </section>
+
+    <div class="video-frame">
+      <video
+        controls
+        playsinline
+        preload="metadata"
+        poster="./images/official/real-w50-01.jpg"
+      >
+        <source src="./videos/apresentacao-a-casa-do-porco.mp4" type="video/mp4" />
+        Seu navegador não suporta vídeo HTML5.
+      </video>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="./">
+        Explorar Novo Site ao Vivo ↗
+      </a>
+      <a
+        class="btn btn-outline"
+        href="./videos/apresentacao-a-casa-do-porco.mp4"
+        download="Apresentacao-Novo-Site-A-Casa-do-Porco.mp4"
+      >
+        Baixar Vídeo (.MP4) ↓
+      </a>
+      <button type="button" class="btn btn-outline" onclick="copyShareLink()">
+        Copiar Link desta Apresentação
+      </button>
+    </div>
+
+    <section class="highlights">
+      <div class="card">
+        <div class="card-kicker">01 · Autenticidade</div>
+        <h3>100% Oficial</h3>
+        <p>Logotipo original, fotografias reais do salão e dos pratos, manifesto oficial e todos os preços reais do cardápio 2026.</p>
+      </div>
+      <div class="card">
+        <div class="card-kicker">02 · Turismo Global</div>
+        <h3>PT · EN · ES</h3>
+        <p>Troca instantânea de idioma para receber turistas estrangeiros vindos do The World's 50 Best e Guia Michelin.</p>
+      </div>
+      <div class="card">
+        <div class="card-kicker">03 · Operação Real</div>
+        <h3>Tagme + iFood</h3>
+        <p>Reservas oficiais integradas, regras claras de ordem de chegada (11h + horários tranquilos) e link direto pro Delivery iFood.</p>
+      </div>
+      <div class="card">
+        <div class="card-kicker">04 · Performance</div>
+        <h3>Mobile-First</h3>
+        <p>Carregamento instantâneo no 4G com barra fixa de conversão e pronto para publicação em acasadoporco.com.br.</p>
+      </div>
+    </section>
+
+    <footer>
+      A Casa do Porco Bar · Rua Araújo, 124 — República, São Paulo · Proposta de Redesign Oficial
+    </footer>
+  </div>
+
+  <div id="toast" class="toast">Link copiado!</div>
+
+  <script>
+    async function copyShareLink() {
+      const url = window.location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        const t = document.createElement("textarea");
+        t.value = url;
+        document.body.appendChild(t);
+        t.select();
+        document.execCommand("copy");
+        document.body.removeChild(t);
+      }
+      const el = document.getElementById("toast");
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2400);
+    }
+  </script>
+</body>
+</html>
