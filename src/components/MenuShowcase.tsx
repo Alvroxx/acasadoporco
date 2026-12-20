@@ -16,6 +16,7 @@ import {
   type MenuCategory,
   type SiteDictionary,
 } from "@/data/content";
+import { assetPath } from "@/lib/asset";
 import { Reveal } from "./Reveal";
 
 interface MenuShowcaseProps {
@@ -133,7 +134,7 @@ export function MenuShowcase({ menu }: MenuShowcaseProps) {
               <div className="relative aspect-[3/2] w-full overflow-hidden">
                 <Image
                   key={media.src}
-                  src={media.src}
+                  src={assetPath(media.src)}
                   alt={media.alt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"

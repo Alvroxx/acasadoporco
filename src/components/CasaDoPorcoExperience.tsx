@@ -25,6 +25,7 @@ import {
   SITE_CONTENT,
   type Locale,
 } from "@/data/content";
+import { assetPath } from "@/lib/asset";
 import { BrandMark } from "./BrandMark";
 import { GalleryLightbox } from "./GalleryLightbox";
 import { MenuShowcase } from "./MenuShowcase";
@@ -106,7 +107,7 @@ export function CasaDoPorcoExperience() {
       <section className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden">
         <div className="absolute inset-0">
           <Image
-            src="/images/official/real-w50-01.jpg"
+            src={assetPath("/images/official/real-w50-01.jpg")}
             alt="Salão e Balcão Oficial — A Casa do Porco Bar, Rua Araújo 124, São Paulo"
             fill
             priority
@@ -255,7 +256,7 @@ export function CasaDoPorcoExperience() {
               <div className="relative">
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl shadow-[0_24px_60px_rgba(26,21,18,0.18)] sm:aspect-[5/4]">
                   <Image
-                    src="/images/official/real-w50-02.jpg"
+                    src={assetPath("/images/official/real-w50-02.jpg")}
                     alt="Chef Jefferson Rueda — A Casa do Porco Bar, São Paulo"
                     fill
                     sizes="(max-width: 1024px) 100vw, 42vw"

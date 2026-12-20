@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import { assetPath } from "@/lib/asset";
 
 interface BrandMarkProps {
   compact?: boolean;
@@ -18,7 +19,7 @@ export function BrandMark({ compact = false, tone = "light" }: BrandMarkProps) {
         }`}
       >
         <Image
-          src="/images/official/logo-oficial.png"
+          src={assetPath("/images/official/logo-oficial.png")}
           alt="Logo Oficial A Casa do Porco Bar"
           fill
           sizes="96px"

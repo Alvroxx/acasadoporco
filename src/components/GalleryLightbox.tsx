@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import type { SiteDictionary } from "@/data/content";
+import { assetPath } from "@/lib/asset";
 import { Reveal } from "./Reveal";
 
 interface GalleryLightboxProps {
@@ -70,7 +71,7 @@ export function GalleryLightbox({ atmosphere }: GalleryLightboxProps) {
                 className="group relative block aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-2xl border border-[#F4EFE6]/10 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
               >
                 <Image
-                  src={photos[0].src}
+                  src={assetPath(photos[0].src)}
                   alt={photos[0].title}
                   fill
                   sizes="(max-width: 768px) 100vw, 66vw"
@@ -101,7 +102,7 @@ export function GalleryLightbox({ atmosphere }: GalleryLightboxProps) {
                 className="group relative block aspect-[4/5] md:aspect-auto md:h-full w-full cursor-pointer overflow-hidden rounded-2xl border border-[#F4EFE6]/10 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
               >
                 <Image
-                  src={photos[3].src}
+                  src={assetPath(photos[3].src)}
                   alt={photos[3].title}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
@@ -135,7 +136,7 @@ export function GalleryLightbox({ atmosphere }: GalleryLightboxProps) {
                   className="group relative block aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-2xl border border-[#F4EFE6]/10 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
                 >
                   <Image
-                    src={photo.src}
+                    src={assetPath(photo.src)}
                     alt={photo.title}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
@@ -208,7 +209,7 @@ export function GalleryLightbox({ atmosphere }: GalleryLightboxProps) {
           >
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#C5A059]/25 bg-[#0E0C0B]">
               <Image
-                src={activePhoto.src}
+                src={assetPath(activePhoto.src)}
                 alt={activePhoto.title}
                 fill
                 sizes="90vw"
