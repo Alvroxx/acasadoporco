@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+
+  --color-obsidian: #0e0c0b;
+  --color-charcoal: #171311;
+  --color-umber: #241d19;
+  --color-parchment: #f4efe6;
+  --color-parchment-soft: #eae2d4;
+  --color-ink: #1a1512;
+  --color-muted-ink: #5c5046;
+  --color-ember: #b84a27;
+  --color-ember-bright: #cf5933;
+  --color-brass: #c5a059;
+  --color-brass-soft: #dfbe7f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0e0c0b;
+    color: #f4efe6;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0e0c0b;
+    color: #f4efe6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #c5a059;
+    color: #0e0c0b;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Subtle editorial horizontal hairline */
+.hairline-brass {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(197, 160, 89, 0.45) 20%,
+    rgba(197, 160, 89, 0.75) 50%,
+    rgba(197, 160, 89, 0.45) 80%,
+    transparent 100%
+  );
+  height: 1px;
+}
+
+.hairline-dark {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(26, 21, 18, 0.16) 15%,
+    rgba(26, 21, 18, 0.22) 50%,
+    rgba(26, 21, 18, 0.16) 85%,
+    transparent 100%
+  );
+  height: 1px;
+}
+
+/* Gentle reveal utility */
+@keyframes fadeUpSlow {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUpSlow 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fade-up-delay-1 {
+  opacity: 0;
+  animation: fadeUpSlow 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+.animate-fade-up-delay-2 {
+  opacity: 0;
+  animation: fadeUpSlow 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+}
+
+.animate-fade-up-delay-3 {
+  opacity: 0;
+  animation: fadeUpSlow 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+}
+
+/* Slow ken-burns on hero photograph */
+@keyframes slowScale {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1.0);
+  }
+}
+
+.animate-hero-zoom {
+  animation: slowScale 14s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0e0c0b;
+}
+::-webkit-scrollbar-thumb {
+  background: #2f2620;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c5a059;
+}
